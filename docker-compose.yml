@@ -7,3 +7,15 @@ services:
       - 8000:5000
     volumes:
       - ./backend/:/app/usr/src
+    env_file:
+      - .env
+
+  db:
+    platform: linux/amd64
+    container_name: db
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    ports:
+      - 1433:1433
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Angular.1234*
