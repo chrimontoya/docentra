@@ -30,3 +30,24 @@ GET http://localhost:8000/auth/me
 <> 2026-12-23T035839.400.html
 <> 2026-12-23T035507.400.html
 
+###
+POST http://localhost:8000/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "username": "test4@email.cl",
+    "password": "1234"
+}
+
+<> 2026-12-23T061719.200.json
+<> 2026-12-23T061410.500.html
+<> 2026-12-23T061246.500.html
+<> 2026-12-23T061050.500.html
+<> 2026-12-23T061021.401.json
+<> 2026-12-23T061001.401.json
+<> 2026-12-23T060907.401.json
+<> 2026-12-23T060642.401.json
+<> 2026-12-23T060558.401.json
+<> 2026-12-23T060519.401.json
+

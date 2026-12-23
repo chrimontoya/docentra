@@ -17,4 +17,4 @@ class DatabaseConfig:
 class JWTConfig:
   def __init__(self):
     pass
-  JWT_SECRET = getenv('JWT_SECRET', None)
+  JWT_SECRET_KEY = getenv('JWT_SECRET_KEY', 'SECRET.KEY.1234')
