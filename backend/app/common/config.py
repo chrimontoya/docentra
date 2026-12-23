@@ -13,3 +13,8 @@ class DatabaseConfig:
   DATABASE_NAME = getenv('DATABASE_NAME', None)
 
   SQLALCHEMY_DATABASE_URI = f'mssql+pymssql://{DATABASE_USER}:{DATABASE_PASSWORD}@{DATABASE_HOST}:{DATABASE_PORT}/{DATABASE_NAME}'
+
+class JWTConfig:
+  def __init__(self):
+    pass
+  JWT_SECRET = getenv('JWT_SECRET', None)

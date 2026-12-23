@@ -1,0 +1,32 @@
+###
+POST http://localhost:8000/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "test4@email.cl",
+    "displayName": "chrimontoya",
+    "password": "1234"
+}
+
+<> 2026-12-23T052448.200.json
+<> 2026-12-23T052254.500.html
+<> 2026-12-23T052034.500.html
+<> 2026-12-23T051852.500.html
+<> 2026-12-23T051829.500.html
+<> 2026-12-23T045825.500.html
+<> 2026-12-23T044914.500.html
+<> 2026-12-23T041641.500.html
+<> 2026-12-23T041553.500.html
+<> 2026-12-23T041359.500.html
+
+###
+GET http://localhost:8000/auth/me
+
+<> 2026-12-23T051852.401.json
+<> 2026-12-23T051829.401.json
+<> 2026-12-23T040011.400.html
+<> 2026-12-23T035947.400.html
+<> 2026-12-23T035839.400.html
+<> 2026-12-23T035507.400.html
+

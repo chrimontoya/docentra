@@ -2,12 +2,12 @@ from ..common.db import db
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, DateTime, ForeignKey, Boolean, LargeBinary, Uuid, Integer, UniqueConstraint, Index
 from datetime import datetime
-from uuid import UUID
+from uuid import UUID, uuid4
 
 class Document(db.Model):
   __tablename__ = 'document'
-  id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-  owner_user_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('user.id'))
+  id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, nullable=False, default=uuid4)
+  owner_user_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey('user.id'), nullable=False)
   folder_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('folder.id'), nullable=True)
   title: Mapped[str] = mapped_column(String(255))
   description: Mapped[str] = mapped_column(String(255), nullable=True)
@@ -34,8 +34,8 @@ class Document(db.Model):
 
 class DocumentFile(db.Model):
   __tablename__ = 'document_file'
-  id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-  document_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('document.id'), unique=True)
+  id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, nullable=False, default=uuid4)
+  document_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey('document.id'), unique=True, nullable=False)
   storage_key: Mapped[str] = mapped_column(String(255), unique=True)
   original_filename: Mapped[str] = mapped_column(String(255))
   extension: Mapped[str] = mapped_column(String(3))
@@ -57,8 +57,8 @@ class DocumentFile(db.Model):
 
 class DocumentTag(db.Model):
   __tablename__ = 'document_tag'
-  id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-  document_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('document.id'), unique=True)
-  tag_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('tag.id'), unique=True)
+  id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, nullable=False, default=uuid4)
+  document_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey('document.id'), unique=True, nullable=False)
+  tag_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey('tag.id'), unique=True, nullable=False)
   assigned_at: Mapped[datetime] = mapped_column(DateTime())
-  assigned_by_user_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), ForeignKey('user.id'))
+  assigned_by_user_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey('user.id'), nullable=False)
