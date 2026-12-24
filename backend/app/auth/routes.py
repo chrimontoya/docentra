@@ -28,4 +28,8 @@ def logout():
 @jwt_required()
 def me():
   current_user = get_jwt_identity()
-  return jsonify(logged_in_as=current_user), 200
+  auth_service = AuthService()
+  user = auth_service.find_user_by_uuid(current_user)
+
+  response = UserResponse.model_validate(user)
+  return jsonify(response.model_dump(mode="json", by_alias=True)), 200

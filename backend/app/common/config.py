@@ -1,5 +1,6 @@
 from os import getenv
 from dotenv import load_dotenv
+from datetime import timedelta
 
 load_dotenv()
 
@@ -18,3 +19,4 @@ class JWTConfig:
   def __init__(self):
     pass
   JWT_SECRET_KEY = getenv('JWT_SECRET_KEY', 'SECRET.KEY.1234')
+  JWT_EXPIRATION_TIME = timedelta(seconds=120)

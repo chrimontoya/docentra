@@ -25,3 +25,4 @@ class LoginUserResponse(BaseModel):
   access_token: str = Field(serialization_alias='accessToken')
   token_type: str = Field(default='Bearer', serialization_alias='tokenType')
   user: UserResponse
+  expires_at: datetime = Field(serialization_alias='expiresAt')

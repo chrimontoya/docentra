@@ -1,5 +1,5 @@
 from flask import jsonify
-from .exceptions import EmailAlreadyExists, UserAlreadyExists, InvalidCredentials
+from .exceptions import EmailAlreadyExists, UserAlreadyExists, InvalidCredentials, AccountInactive, AccountNotFound
 
 
 def register_error_handlers(app):
@@ -18,3 +18,19 @@ def register_error_handlers(app):
       "message": InvalidCredentials.message,
       "status": InvalidCredentials.status
     }), InvalidCredentials.status
+
+  @app.errorhandler(AccountInactive)
+  def handle_account_inactive(error):
+    return jsonify({
+      "code": AccountInactive.code,
+      "message": AccountInactive.message,
+      "status": AccountInactive.status
+    })
+
+  @app.errorhandler(AccountNotFound)
+  def handle_account_not_found(error):
+    return jsonify({
+      "code": AccountNotFound.code,
+      "message": AccountNotFound.message,
+      "status": AccountNotFound.status
+    })

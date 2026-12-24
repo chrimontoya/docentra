@@ -21,6 +21,7 @@ class LoginUserData:
 
 @dataclass
 class AuthResult:
-  def __init__(self, user: User, access_token: str):
+  def __init__(self, user: User, access_token: str, expires_at: datetime):
     self.user = user
     self.access_token = access_token
+    self.expires_at = expires_at

@@ -30,3 +30,15 @@ class UserRepository:
         raise EmailAlreadyExists() from error
       raise
     return user
+
+  def save(self, user):
+    db.session.add(user)
+    try:
+      db.session.commit()
+    except IntegrityError as error:
+      db.session.rollback()
+      raise
+    return user
+
+  def find_user_by_uuid(self, uuid):
+    return db.session.scalar(select(User).where(User.id == uuid))
