@@ -1,1 +1,42 @@
-<p i18n="@@title">login works!</p>
+
+<h2 i18n="@@common.appName">appname</h2>
+
+<p i18n="@@pages.login.hero.tagline">TU ESPACIO DOCUMENTAL</p>
+
+<p i18n="@@pages.login.hero.title.line1">Todo tu contenido</p>
+
+<p i18n="@@pages.login.hero.title.line2">En su lugar.</p>
+
+
+<p i18n="@@pages.login.hero.description">Una forma clara y segura de organizar, encontrar y gestionar tus documentos de trabajo.</p>
+
+<ul>
+  <li i18n="@@pages.login.hero.features.organizedFiles">Tus archivos, organizados a tu manera</li>
+  <li i18n="@@pages.login.hero.features.privateAccess">Acceso privado a tu biblioteca</li>
+  <li i18n="@@pages.login.hero.features.quickSearch">Encuentra lo que necesitas, más rápido</li>
+</ul>
+
+<p i18n="@@pages.login.hero.footer">Documentos y archivos empresariales, bajo control.</p>
+
+<label i18n="@@pages.login.header.brandName">docentra</label>
+
+
+<p i18n="@@pages.login.form.welcomeMessage">BIENVENIDO DE NUEVO</p>
+<p i18n="@@pages.login.form.title">Inicia sesión</p>
+<p i18n="@@pages.login.form.subtitle">Ingresa tus credenciales para acceder a tu espacio de documentos.</p>
+
+<form [formGroup]="form">
+  @for (field of fields; track field.name) {
+  <mat-form-field [appearance]="field.appearance">
+    <input matInput [formControlName]="field.name" [type]="field.type"
+           [attr.autocomplete]="field.name === 'email' ? 'email' : 'current-password'">
+  </mat-form-field>
+  }
+
+  <button matButton="elevated" i18n="@@pages.login.form.submit.label" (click)="submit()">Iniciar sesión</button>
+
+  <p i18n="@@pages.login.form.footer.registerPrompt">¿Aún no tienes cuenta? </p>
+  <a href="#" i18n="@@pages.login.form.footer.registerAction">Crear cuenta</a>
+
+  <p i18n="@@pages.login.form.footer.securityMessage">Tu sesión está protegida</p>
+</form>

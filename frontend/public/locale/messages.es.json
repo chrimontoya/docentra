@@ -1,6 +1,38 @@
+
 {
   "locale": "es",
   "translations": {
-    "title": "Esto es una prueba"
+    "common.appName": "docentra",
+    "common.actions.login": "Iniciar sesión",
+    "common.actions.register": "Crear cuenta",
+
+    "pages.login.hero.brandName": "docentra",
+    "pages.login.hero.tagline": "TU ESPACIO DOCUMENTAL",
+    "pages.login.hero.title.line1": "Todo tu contenido",
+    "pages.login.hero.title.line2": "En su lugar.",
+    "pages.login.hero.description": "Una forma clara y segura de organizar, encontrar y gestionar tus documentos de trabajo.",
+    "pages.login.hero.features.organizedFiles": "Tus archivos, organizados a tu manera",
+    "pages.login.hero.features.privateAccess": "Acceso privado a tu biblioteca",
+    "pages.login.hero.features.quickSearch": "Encuentra lo que necesitas, más rápido",
+    "pages.login.hero.footer": "Documentos y archivos empresariales, bajo control.",
+
+    "pages.login.header.brandName": "docentra",
+
+    "pages.login.form.welcomeMessage": "BIENVENIDO DE NUEVO",
+    "pages.login.form.title": "Inicia sesión",
+    "pages.login.form.subtitle": "Ingresa tus credenciales para acceder a tu espacio de documentos.",
+
+    "pages.login.form.fields.email.label": "Correo electrónico",
+    "pages.login.form.fields.email.placeholder": "nombre@empresa.com",
+
+    "pages.login.form.fields.password.label": "Contraseña",
+    "pages.login.form.fields.password.placeholder": "Ingresa tu contraseña",
+    "pages.login.form.fields.password.showPassword": "Mostrar",
+
+    "pages.login.form.submit.label": "Iniciar sesión",
+
+    "pages.login.form.footer.registerPrompt": "¿Aún no tienes cuenta?",
+    "pages.login.form.footer.registerAction": "Crear cuenta",
+    "pages.login.form.footer.securityMessage": "Tu sesión está protegida"
   }
 }
