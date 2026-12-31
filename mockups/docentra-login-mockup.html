@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Iniciar sesión · Docentra</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172b3a;
+      background: #f3f6f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #172b3a;
+      --muted: #647782;
+      --line: #dce5e7;
+      --teal: #087e83;
+      --teal-dark: #06676c;
+      --teal-pale: #dff3f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(32, 157, 151, .08), transparent 34%),
+        radial-gradient(ellipse at 91% 86%, rgba(24, 98, 127, .07), transparent 30%),
+        #f3f6f7;
+    }
+
+    button, input { font: inherit; }
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, 100%);
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      overflow: hidden;
+      border: 1px solid rgba(210, 224, 226, .9);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 28px 80px rgba(29, 55, 66, .12);
+    }
+
+    .brand-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 42px 48px 34px;
+      color: #f5ffff;
+      background:
+        radial-gradient(circle at 82% 23%, rgba(76, 195, 183, .28), transparent 25%),
+        linear-gradient(145deg, #102d3a 0%, #124752 53%, #087d7d 100%);
+    }
+
+    .brand-panel::before,
+    .brand-panel::after {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(203, 255, 247, .12);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .brand-panel::before { right: -210px; top: 220px; }
+    .brand-panel::after { right: -145px; top: 285px; width: 260px; height: 260px; }
+
+    .brand, .brand-copy, .feature-list, .panel-footer { position: relative; z-index: 1; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; width: fit-content; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 13px;
+      background: rgba(224, 255, 248, .12);
+    }
+    .brand-name { font-size: 21px; font-weight: 720; letter-spacing: -.7px; }
+    .brand-name span { color: #75ddd0; }
+
+    .brand-copy { max-width: 450px; margin: auto 0; padding: 66px 0 54px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: #a9e8dc;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.55px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 440px;
+      margin: 0;
+      font-size: clamp(36px, 4vw, 51px);
+      font-weight: 610;
+      letter-spacing: -2.6px;
+      line-height: 1.08;
+    }
+    .brand-copy > p {
+      max-width: 385px;
+      margin: 21px 0 0;
+      color: #c1d9dc;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 17px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #e3f2f1;
+      font-size: 13px;
+    }
+    .check {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      place-items: center;
+      border: 1px solid rgba(159, 231, 219, .32);
+      border-radius: 50%;
+      color: #83e0d1;
+      font-size: 12px;
+    }
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(220, 247, 244, .15);
+      color: #a8c7ca;
+      font-size: 11px;
+    }
+
+    .form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px clamp(36px, 6vw, 78px);
+    }
+    .form-wrap { width: min(100%, 370px); }
+    .mobile-brand { display: none; }
+    .form-heading { margin-bottom: 34px; }
+    .form-heading .eyebrow { margin-bottom: 12px; color: var(--teal); }
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 31px;
+      font-weight: 650;
+      letter-spacing: -1.15px;
+    }
+    .form-heading p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .field { margin-bottom: 21px; }
+    label { display: block; margin-bottom: 8px; color: #253e4b; font-size: 13px; font-weight: 650; }
+    .input-wrap { position: relative; }
+    input {
+      width: 100%;
+      height: 49px;
+      padding: 0 14px;
+      border: 1px solid #d5e0e3;
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    input::placeholder { color: #9aaab0; }
+    input:hover { border-color: #b6c8cc; }
+    input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8, 126, 131, .12); }
+    input[aria-invalid="true"] { border-color: #c23e4b; }
+    .password-input { padding-right: 68px; }
+    .reveal {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      padding: 5px 3px;
+      transform: translateY(-50%);
+      border: 0;
+      color: #637a83;
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .reveal:hover { color: var(--teal-dark); }
+    .field-hint { margin: 7px 0 0; color: #788b92; font-size: 11px; }
+
+    .submit {
+      display: flex;
+      width: 100%;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: var(--teal);
+      box-shadow: 0 5px 12px rgba(8, 126, 131, .17);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .submit:hover { transform: translateY(-1px); background: var(--teal-dark); box-shadow: 0 8px 17px rgba(8, 126, 131, .22); }
+    .submit:focus-visible, .reveal:focus-visible, a:focus-visible { outline: 3px solid #55bdb2; outline-offset: 3px; }
+    .submit:disabled { cursor: wait; opacity: .8; }
+    .arrow { font-size: 18px; font-weight: 400; line-height: 1; }
+
+    .notice {
+      display: none;
+      margin: 0 0 20px;
+      padding: 11px 13px;
+      border: 1px solid #f1c8cc;
+      border-radius: 8px;
+      color: #8d2935;
+      background: #fff5f5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .notice.visible { display: block; }
+    .register {
+      margin: 24px 0 0;
+      color: #6a7d84;
+      text-align: center;
+      font-size: 13px;
+    }
+    .register a { margin-left: 4px; color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+    .register a:hover { text-decoration: underline; }
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 40px 0 0;
+      color: #819198;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      body { display: block; padding: 18px; }
+      .shell { display: block; min-height: 0; max-width: 500px; margin: 4vh auto; border-radius: 18px; }
+      .brand-panel { display: none; }
+      .form-panel { padding: 36px 27px 30px; }
+      .mobile-brand { display: flex; margin-bottom: 42px; }
+      .mobile-brand .brand-mark { color: var(--teal); border-color: #cfe5e3; background: var(--teal-pale); }
+      .mobile-brand .brand-name { color: var(--ink); }
+      .form-heading { margin-bottom: 28px; }
+      .secure-note { margin-top: 31px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel" aria-label="Presentación de Docentra">
+      <a class="brand" href="#" aria-label="Docentra, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M5 4.75A1.75 1.75 0 0 1 6.75 3h7.1L19 8.15v11.1A1.75 1.75 0 0 1 17.25 21h-10.5A1.75 1.75 0 0 1 5 19.25V4.75Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 3.5V9H19M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">docen<span>tra</span></span>
+      </a>
+
+      <div class="brand-copy">
+        <p class="eyebrow">Tu espacio documental</p>
+        <h1>Todo tu contenido.<br>En su lugar.</h1>
+        <p>Una forma clara y segura de organizar, encontrar y gestionar tus documentos de trabajo.</p>
+      </div>
+
+      <ul class="feature-list" aria-label="Características">
+        <li class="feature"><span class="check" aria-hidden="true">✓</span> Tus archivos, organizados a tu manera</li>
+        <li class="feature"><span class="check" aria-hidden="true">✓</span> Acceso privado a tu biblioteca</li>
+        <li class="feature"><span class="check" aria-hidden="true">✓</span> Encuentra lo que necesitas, más rápido</li>
+      </ul>
+
+      <div class="panel-footer">
+        <span>Documentos y archivos empresariales, bajo control.</span>
+        <span>DOCENTRA</span>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="login-title">
+      <div class="form-wrap">
+        <a class="brand mobile-brand" href="#" aria-label="Docentra, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.75A1.75 1.75 0 0 1 6.75 3h7.1L19 8.15v11.1A1.75 1.75 0 0 1 17.25 21h-10.5A1.75 1.75 0 0 1 5 19.25V4.75Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13.5 3.5V9H19M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">docen<span>tra</span></span>
+        </a>
+
+        <header class="form-heading">
+          <p class="eyebrow">Bienvenido de nuevo</p>
+          <h2 id="login-title">Inicia sesión</h2>
+          <p>Ingresa tus credenciales para acceder a tu espacio de documentos.</p>
+        </header>
+
+        <div class="notice" id="notice" role="alert" aria-live="polite"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+              placeholder="nombre@empresa.com" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <div class="input-wrap">
+              <input class="password-input" id="password" name="password" type="password"
+                autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+              <button class="reveal" id="toggle-password" type="button"
+                aria-controls="password" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
+          </div>
+
+          <button class="submit" id="submit-button" type="submit">
+            <span>Iniciar sesión</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="register">¿Aún no tienes una cuenta?<a href="#" id="register-link">Crear cuenta</a></p>
+        <p class="secure-note">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.25 7V4.75a3.75 3.75 0 1 1 7.5 0V7M3.5 6.75h9v7h-9v-7Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8" cy="10.25" r=".75" fill="currentColor"/>
+          </svg>
+          Tu sesión está protegida
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#login-form");
+    const password = document.querySelector("#password");
+    const togglePassword = document.querySelector("#toggle-password");
+    const notice = document.querySelector("#notice");
+    const submitButton = document.querySelector("#submit-button");
+
+    togglePassword.addEventListener("click", () => {
+      const showing = password.type === "text";
+      password.type = showing ? "password" : "text";
+      togglePassword.textContent = showing ? "Mostrar" : "Ocultar";
+      togglePassword.setAttribute(
+        "aria-label",
+        showing ? "Mostrar contraseña" : "Ocultar contraseña"
+      );
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      notice.textContent = "Maqueta visual: aquí conectarías el formulario con tu API de autenticación.";
+      notice.classList.add("visible");
+      submitButton.focus();
+    });
+
+    document.querySelector("#register-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      notice.textContent = "Enlaza esta acción con la pantalla de registro cuando la implementes.";
+      notice.classList.add("visible");
+    });
+  </script>
+</body>
+</html>
