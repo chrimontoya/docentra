@@ -1,0 +1,5 @@
+<button
+  [matButton]="config().variant || 'elevated'"
+  [type]="config().nativeType"
+  (click)="config().onClick()"
+>{{config().label}}</button>

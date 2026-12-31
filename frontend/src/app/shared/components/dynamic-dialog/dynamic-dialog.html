@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content>
+  <ng-container *ngComponentOutlet="data.component; inputs: data.inputs"></ng-container>
+</mat-dialog-content>
+<mat-dialog-actions>
+  @for (act of data.actions; track act.label) {
+    <app-button [config]="act"></app-button>
+  }
+</mat-dialog-actions>

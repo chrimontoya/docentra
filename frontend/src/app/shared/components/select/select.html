@@ -1,0 +1,8 @@
+<mat-form-field [appearance]="config().appearance">
+  <mat-label>{{config().label}}</mat-label>
+  <mat-select [value]="selected" (selectionChange)="selectedValueChanged()" [required]="config().required" [multiple]="config().multiple">
+    @for (opt of config().options; track opt.value) {
+      <mat-option [value]="opt">{{opt.label}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

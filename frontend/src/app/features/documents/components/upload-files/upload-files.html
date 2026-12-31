@@ -1,0 +1,6 @@
+<file-upload></file-upload>
+@for (field of fields; track field.name) {
+  @if (field.type === 'select') {
+    <app-select [config]="field"></app-select>
+  }
+}
